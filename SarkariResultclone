@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sarkari Result Box Clone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+        /* Header */
+        
+        .header {
+            background-color: #d40000;
+            color: white;
+            text-align: center;
+            padding: 30px 10px 20px;
+        }
+        
+        .header h1 {
+            font-size: 40px;
+            font-weight: bold;
+        }
+        
+        .header p {
+            font-size: 20px;
+        }
+        /* Navbar */
+        
+        .navbar {
+            background-color: #0b0060;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            position: relative;
+        }
+        
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 8px 15px;
+            font-weight: bold;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+        
+        .navbar a:hover {
+            color: yellow;
+        }
+        
+        .more-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #0b0060;
+            min-width: 140px;
+            top: 100%;
+            left: 0;
+            z-index: 1;
+        }
+        
+        .dropdown-content a {
+            display: block;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .more-dropdown:hover .dropdown-content {
+            display: block;
+        }
+        /* Search */
+        
+        .search-container {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-icon {
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        
+        .search-box {
+            display: none;
+            margin-left: 10px;
+        }
+        
+        .search-box input {
+            padding: 5px;
+            border-radius: 4px;
+            border: none;
+        }
+        /* Show search input */
+        
+        .show {
+            display: block !important;
+        }
+        
+        @media (max-width: 600px) {
+            .search-container {
+                position: static;
+                transform: none;
+                margin-top: 10px;
+            }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: blanchedalmond;
+            padding: 0px;
+        }
+        
+        .container2 {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .box2 {
+            flex: 1 1 300px;
+            max-width: 300px;
+            background-color: gray;
+            color: white;
+            padding: 15px 10px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .box2:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .green {
+            background-color: #2e8b57;
+        }
+        
+        .blue {
+            background-color: #3b3bff;
+        }
+        
+        .red {
+            background-color: #f44336;
+        }
+        
+        .orange {
+            background-color: #ff7300;
+        }
+        
+        .maroon {
+            background-color: #690000;
+        }
+        
+        .purple {
+            background-color: #c026d3;
+        }
+        
+        @media (max-width: 640px) {
+            .box {
+                max-width: 100%;
+            }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: blanchedalmond;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .telegram {
+            background-color: #039be5;
+        }
+        
+        .whatsapp {
+            background-color: #00c853;
+        }
+        
+        .ticker {
+            background-color: #e3f2fd;
+            padding: 10px;
+            overflow: hidden;
+            white-space: nowrap;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ticker span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: scroll 15s linear infinite;
+        }
+        
+        @keyframes scroll {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+        
+        .link-list {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .link-list a {
+            text-decoration: none;
+            color: #1a237e;
+            font-weight: bold;
+            margin: 0 10px;
+            display: inline-block;
+        }
+        
+        .separator {
+            color: red;
+            font-weight: bold;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: blanchedalmond;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .box {
+            background-color: white;
+            border: 2px solid purple;
+            width: 400px;
+            max-height: auto;
+            overflow-y: auto;
+            border-radius: 6px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .box h2 {
+            background-color: purple;
+            color: white;
+            margin: 0;
+            padding: 12px;
+            text-align: center;
+            font-size: 18px;
+        }
+        
+        .box ul {
+            list-style: none;
+            padding: 10px;
+            margin: 0;
+        }
+        
+        .box ul li {
+            padding: 6px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .box ul li a {
+            text-decoration: none;
+            color: #1a237e;
+            font-size: 14px;
+        }
+        
+        .box ul li a:hover {
+            text-decoration: underline;
+        }
+        
+        .view-more {
+            display: block;
+            text-align: center;
+            margin: 10px auto;
+            padding: 8px 20px;
+            background-color: indigo;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .view-more:hover {
+            background-color: #4b0082;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: blanchedalmond;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .box {
+            background: white;
+            border: 2px solid #6a1b9a;
+            width: 400px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .box h2 {
+            margin: 0;
+            padding: 12px;
+            text-align: center;
+            font-size: 18px;
+            background: maroon;
+            color: white;
+        }
+        
+        .box:nth-child(2) h2 {
+            background: #1a237e;
+        }
+        
+        .box ul {
+            padding: 15px;
+            list-style-type: disc;
+            padding-left: 30px;
+        }
+        
+        .box ul li {
+            margin-bottom: 10px;
+        }
+        
+        .box ul li a {
+            color: #1a237e;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .box ul li a:hover {
+            text-decoration: underline;
+        }
+        
+        .view-more {
+            display: block;
+            margin: 10px auto 20px;
+            padding: 8px 16px;
+            background: indigo;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .view-more:hover {
+            background: #4b0082;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: blanchedalmond;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .flex-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .box {
+            background-color: #fff;
+            border: 1px solid maroon;
+            width: 400px;
+            border-radius: 4px;
+        }
+        
+        .box h2 {
+            background-color: maroon;
+            color: white;
+            padding: 10px;
+            margin: 0;
+            font-size: 18px;
+            text-align: center;
+        }
+        
+        .box:nth-child(2) h2 {
+            background-color: #1a237e;
+            /* Blue for Answer Key */
+        }
+        
+        .box ul {
+            list-style-type: disc;
+            padding: 15px 30px;
+            margin: 0;
+        }
+        
+        .box ul li {
+            margin-bottom: 10px;
+        }
+        
+        .box ul li a {
+            text-decoration: none;
+            color: #1a237e;
+            font-size: 14px;
+        }
+        
+        .box ul li a:hover {
+            text-decoration: underline;
+        }
+        
+        .view-more {
+            display: block;
+            margin: 10px auto 15px;
+            padding: 8px 20px;
+            background-color: indigo;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .view-more:hover {
+            background-color: #4b0082;
+        }
+        
+        .info-box {
+            border: 2px solid #b71c1c;
+            background: white;
+            margin: 20px auto;
+            max-width: 1040px;
+        }
+        
+        .info-box h3 {
+            background-color: #b71c1c;
+            color: white;
+            margin: 0;
+            padding: 10px 15px;
+            font-size: 17px;
+        }
+        
+        .info-box p {
+            padding: 15px;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: blanchedalmond;
+            padding: 20px;
+            margin: 0;
+        }
+        
+        .info-box {
+            border: 2px solid maroon;
+            background-color: white;
+            max-width: 1060px;
+            margin: 20px auto;
+        }
+        
+        .info-box h3 {
+            background-color: maroon;
+            color: white;
+            margin: 0;
+            padding: 12px 15px;
+            font-size: 18px;
+        }
+        
+        .info-box p {
+            padding: 15px;
+            margin: 0;
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: blanchedalmond;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .faq-box {
+            max-width: 1060px;
+            margin: 0 auto 40px auto;
+            border: 2px solid maroon;
+            background-color: white;
+        }
+        
+        .faq-box h2 {
+            background-color: maroon;
+            color: white;
+            padding: 12px 16px;
+            margin: 0;
+            font-size: 18px;
+        }
+        
+        .faq-box .content {
+            padding: 16px;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .faq-box .content b {
+            font-weight: bold;
+        }
+        
+        .faq-box .content p {
+            margin-bottom: 16px;
+        }
+        
+        .faq-box .content a {
+            color: #1a237e;
+            text-decoration: none;
+        }
+        
+        .faq-box .content a:hover {
+            text-decoration: underline;
+        }
+        
+        .faq-box .question {
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+        
+        .faq-box .answer {
+            margin-bottom: 20px;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: blanchedalmond;
+        }
+        
+        footer {
+            background-color: #ffffff;
+            border-top: 1px solid #ddd;
+            padding: 15px 30px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .footer-left {
+            color: #000;
+        }
+        
+        .footer-left strong {
+            color: #1a237e;
+        }
+        
+        .footer-right a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: #1a237e;
+        }
+        
+        .footer-right a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 600px) {
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .footer-right a {
+                margin-left: 0;
+                margin-right: 15px;
+            }
+        }
+
+    #pa{
+        text-align: center;
+        color: #000;
+    
+    }    
+    </style>
+</head>
+
+<body>
+
+
+    <!-- Header -->
+    <div class="header">
+        <h1>SARKARI RESULT</h1>
+        <p>SarkariResult.com.cm</p>
+    </div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <a href="#">Home</a>
+        <a href="#">Latest Job</a>
+        <a href="#">Admit Card</a>
+        <a href="#">Result</a>
+        <a href="#">Admission</a>
+        <a href="#">Syllabus</a>
+        <a href="#">Answer Key</a>
+
+        <div class="more-dropdown">
+            <a href="#">More ▾</a>
+            <div class="dropdown-content">
+                <a href="#">Certificate</a>
+                <a href="#">Important</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+
+        <!-- Search area -->
+        <div class="search-container">
+            <span class="search-icon" onclick="toggleSearch()">🔍</span>
+            <div class="search-box" id="searchBox">
+                <input type="text" placeholder="Search..." />
+            </div>
+        </div>
+    </div>
+
+    <div class="ticker">
+        <span>🔴 LIVE Welcome To Sarkari Result, Sarkari Job, (SARKARIRESULT.COM.IM)</span>
+    </div>
+
+    <div class="link-list">
+        <a href="#">RRB NTPC Admit Card 2025</a><span class="separator">||</span>
+        <a href="#">DRDO RAC Scientist B 2025</a><span class="separator">||</span>
+        <a href="#">RRB Technician 2025</a><span class="separator">||</span>
+        <a href="#">HTET Admit Card</a><span class="separator">||</span>
+        <a href="#">SSC GD Result</a><span class="separator">||</span>
+        <a href="#">UP DElEd Result</a>
+    </div>
+
+    <div class="container2">
+        <div class="box2 green">WB Assistant Teacher Recruitment 2025 (35726 Post)</div>
+        <div class="box2 blue">SSC MTS Recruitment 2025 (Non-Technical), Havaldar Apply</div>
+        <div class="box2 maroon">Railway RRB Technician Recruitment 2025 Apply Online</div>
+        <div class="box2 orange">SSC CGL Notification 2025 for 14582 Post Apply Online</div>
+        <div class="box2 red">UP Polytechnic JEECUP Counseling 2025 Online Apply</div>
+        <div class="box2 purple">SSC GD Result 2025, Final Answer Key/ Marks, Download
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Latest Jobs Box -->
+        <div class="box">
+            <h2>Latest Jobs</h2>
+            <ul>
+                <li><a href="#">Indian Navy Civilian Recruitment 2025 (1100+ Post) Apply Online</a></li>
+                <li><a href="#">Bank of Baroda LBO Recruitment 2025 Apply Online 2500 Posts</a></li>
+                <li><a href="#">TPSC Agriculture Officer Recruitment 2025 Apply Online, 136 Posts</a></li>
+                <li><a href="#">IBPS Specialist Officer SO Recruitment 2025 (1107 Post)</a></li>
+                <li><a href="#">UPPSC Computer Assistant Apply Online</a></li>
+                <li><a href="#">ECIL Senior Artisan Recruitment 2025 Apply Online</a></li>
+                <li><a href="#">SSC MTS 2025 Apply Online, Multi Tasking Staff</a></li>
+                <li><a href="#">UP Police Constable Vacancy 2025 Apply Online 19220 Post</a></li>
+                <li><a href="#">Indian Navy Civilian Recruitment 2025 (1100+ Post) Apply Online</a></li>
+                <li><a href="#">Bank of Baroda LBO Recruitment 2025 Apply Online 2500 Posts</a></li>
+                <li><a href="#">TPSC Agriculture Officer Recruitment 2025 Apply Online, 136 Posts</a></li>
+                <li><a href="#">IBPS Specialist Officer SO Recruitment 2025 (1107 Post)</a></li>
+                <li><a href="#">UPPSC Computer Assistant Apply Online</a></li>
+                <li><a href="#">ECIL Senior Artisan Recruitment 2025 Apply Online</a></li>
+                <li><a href="#">SSC MTS 2025 Apply Online, Multi Tasking Staff</a></li>
+                <li><a href="#">UP Police Constable Vacancy 2025 Apply Online 19220 Post</a></li>
+                <!-- Add more as needed -->
+            </ul>
+            <button class="view-more">View More</button>
+        </div>
+        <br>
+        <br>
+        <!-- Latest Result Box -->
+        <div class="box">
+            <h2>Latest Result</h2>
+            <ul>
+                <li><a href="https://sarkariresult.com.im/indian-navy-civilian-recruitment-2025/">CUET UG Result 2025 (OUT), Scorecard Download</a></li>
+                <li><a href="#">RRB JE CBT 2 Result 2025 OUT, Zone Wise Link</a></li>
+                <li><a href="#">SSC GD Result 2025 Out, Final Answer Key</a></li>
+                <li><a href="#">UP Polytechnic JEECUP Result 2025 OUT</a></li>
+                <li><a href="#">RPF Constable Result 2025 OUT</a></li>
+                <li><a href="#">SBI Bank PO Mains Result 2025 OUT</a></li>
+                <li><a href="#">Rajasthan REET Result 2025 Link</a></li>
+                <li><a href="#">BELTRON DEO Result 2025 OUT</a></li>
+                <li><a href="https://sarkariresult.com.im/indian-navy-civilian-recruitment-2025/">CUET UG Result 2025 (OUT), Scorecard Download</a></li>
+                <li><a href="#">RRB JE CBT 2 Result 2025 OUT, Zone Wise Link</a></li>
+                <li><a href="#">SSC GD Result 2025 Out, Final Answer Key</a></li>
+                <li><a href="#">UP Polytechnic JEECUP Result 2025 OUT</a></li>
+                <li><a href="#">RPF Constable Result 2025 OUT</a></li>
+                <li><a href="#">SBI Bank PO Mains Result 2025 OUT</a></li>
+                <li><a href="#">Rajasthan REET Result 2025 Link</a></li>
+                <li><a href="#">BELTRON DEO Result 2025 OUT</a></li>
+                <!-- Add more as needed -->
+            </ul>
+            <button class="view-more">View More</button>
+        </div>
+    </div>
+    <br>
+    <br>
+
+    <div class="container">
+        <!-- Admit Card Box -->
+        <div class="box">
+            <h2>Admit Card</h2>
+            <ul>
+                <li><a href="#">ICAR AIEEA PG, Ph.D Admit Card 2025 (OUT), Exam Date, Exam City Slip</a></li>
+                <li><a href="#">Indian Army Agniveer Admit Card 2025 OUT, Hall Ticket Download</a></li>
+                <li><a href="#">UGC NET Admit Card 2025 OUT, City Intimation Slip</a></li>
+                <li><a href="#">RRB NTPC Admit Card 2025 Link, Exam Date, Hall Ticket</a></li>
+                <li><a href="#">UKPSC Upper PCS Prelims Admit Card 2025 OUT</a></li>
+                <li><a href="#">TS TET Hall Ticket 2025 Link, Exam Date</a></li>
+                <li><a href="#">NEET PG Admit Card 2025 Link, City Intimation Slip</a></li>
+                <li><a href="#">UPGET GNM Admit Card 2025 OUT</a></li>
+                <li><a href="#">DGAFMS Group C Admit Card 2025 Link</a></li>
+                <li><a href="#">BFUHS Medical Officer Admit Card 2025 OUT</a></li>
+                <li><a href="#">ICAR AIEEA PG, Ph.D Admit Card 2025 (OUT), Exam Date, Exam City Slip</a></li>
+                <li><a href="#">Indian Army Agniveer Admit Card 2025 OUT, Hall Ticket Download</a></li>
+                <li><a href="#">UGC NET Admit Card 2025 OUT, City Intimation Slip</a></li>
+                <li><a href="#">RRB NTPC Admit Card 2025 Link, Exam Date, Hall Ticket</a></li>
+                <li><a href="#">UKPSC Upper PCS Prelims Admit Card 2025 OUT</a></li>
+                <li><a href="#">TS TET Hall Ticket 2025 Link, Exam Date</a></li>
+                <li><a href="#">NEET PG Admit Card 2025 Link, City Intimation Slip</a></li>
+                <li><a href="#">UPGET GNM Admit Card 2025 OUT</a></li>
+                <li><a href="#">DGAFMS Group C Admit Card 2025 Link</a></li>
+                <li><a href="#">BFUHS Medical Officer Admit Card 2025 OUT</a></li>
+            </ul>
+            <button class="view-more">View More</button>
+        </div>
+        <br>
+        <br>
+        <!-- Board Result Box -->
+        <div class="box">
+            <h2>Board Result</h2>
+            <ul>
+                <li><a href="#">JAC 12th Result 2025 OUT, Jharkhand Board XII Marksheet</a></li>
+                <li><a href="#">RBSE 5th Result 2025 OUT, Rajasthan Board Vth Marksheet</a></li>
+                <li><a href="#">RBSE 10th Topper List 2025 Link, School Wise</a></li>
+                <li><a href="#">RBSE 10th Result 2025 OUT, Xth Marksheet</a></li>
+                <li><a href="#">Rajasthan Board 10th Result 2025 Link</a></li>
+                <li><a href="#">RBSE 10th, 12th Result 2025 Link</a></li>
+                <li><a href="#">Jharkhand Board 10th Result 2025 OUT</a></li>
+                <li><a href="#">RBSE 8th Result 2025 Link</a></li>
+                <li><a href="#">RBSE 12th Arts Result 2025 Link</a></li>
+                <li><a href="#">JAC 12th Result 2025 OUT, Jharkhand Board XII Marksheet</a></li>
+                <li><a href="#">RBSE 5th Result 2025 OUT, Rajasthan Board Vth Marksheet</a></li>
+                <li><a href="#">RBSE 10th Topper List 2025 Link, School Wise</a></li>
+                <li><a href="#">RBSE 10th Result 2025 OUT, Xth Marksheet</a></li>
+                <li><a href="#">Rajasthan Board 10th Result 2025 Link</a></li>
+                <li><a href="#">RBSE 10th, 12th Result 2025 Link</a></li>
+                <li><a href="#">Jharkhand Board 10th Result 2025 OUT</a></li>
+                <li><a href="#">RBSE 8th Result 2025 Link</a></li>
+                <li><a href="#">RBSE 12th Arts Result 2025 Link</a></li>
+            </ul>
+            <button class="view-more">View More</button>
+        </div>
+    </div>
+
+    <br>
+    <br>
+
+
+    <!-- Two Column Boxes -->
+    <div class="flex-container">
+        <!-- Admission -->
+        <div class="box">
+            <h2>Admission</h2>
+            <ul>
+                <li><a href="#">OFSS Bihar 11th Merit List 2025 Download Link @ofssbihar.net</a></li>
+                <li><a href="#">UP Polytechnic JEECUP Counseling 2025 Online Apply, PDF</a></li>
+                <li><a href="#">Indian Army B.Sc Nursing Admission 2025 Apply Online</a></li>
+                <li><a href="#">Navodaya Vidyalaya NVS Class 6 Admission 2026 Apply Online</a></li>
+                <li><a href="#">OFSS Bihar 11th Admission 2025 Apply Online Form</a></li>
+                <li><a href="#">UP B.Ed JEE 2025 Apply Online, Eligibility, Application Form</a></li>
+                <li><a href="#">OFSS Bihar 11th Merit List 2025 Download Link @ofssbihar.net</a></li>
+                <li><a href="#">UP Polytechnic JEECUP Counseling 2025 Online Apply, PDF</a></li>
+                <li><a href="#">Indian Army B.Sc Nursing Admission 2025 Apply Online</a></li>
+                <li><a href="#">Navodaya Vidyalaya NVS Class 6 Admission 2026 Apply Online</a></li>
+                <li><a href="#">OFSS Bihar 11th Admission 2025 Apply Online Form</a></li>
+                <li><a href="#">UP B.Ed JEE 2025 Apply Online, Eligibility, Application Form</a></li>
+                <li><a href="#">OFSS Bihar 11th Merit List 2025 Download Link @ofssbihar.net</a></li>
+                <li><a href="#">UP Polytechnic JEECUP Counseling 2025 Online Apply, PDF</a></li>
+                <li><a href="#">Indian Army B.Sc Nursing Admission 2025 Apply Online</a></li>
+                <li><a href="#">Navodaya Vidyalaya NVS Class 6 Admission 2026 Apply Online</a></li>
+                <li><a href="#">OFSS Bihar 11th Admission 2025 Apply Online Form</a></li>
+                <li><a href="#">UP B.Ed JEE 2025 Apply Online, Eligibility, Application Form</a></li>
+            </ul>
+            <button class="view-more">View More</button>
+        </div>
+        <br>
+        <br>
+        <!-- Answer Key -->
+        <div class="box">
+            <h2>Answer Key</h2>
+            <ul>
+                <li><a href="#">MPESB BSc, MSc Nursing Answer Key 2025 (OUT) Download</a></li>
+                <li><a href="#">RRB NTPC Graduate Level Answer Key 2025 {OUT}</a></li>
+                <li><a href="#">RPSC RAS Answer Key 2025 Download Question Paper</a></li>
+                <li><a href="#">Haryana CET Group D Answer Key 2023 @hssc.gov.in</a></li>
+                <li><a href="#">MPESB BSc, MSc Nursing Answer Key 2025 (OUT) Download</a></li>
+                <li><a href="#">RRB NTPC Graduate Level Answer Key 2025 {OUT}</a></li>
+                <li><a href="#">RPSC RAS Answer Key 2025 Download Question Paper</a></li>
+                <li><a href="#">Haryana CET Group D Answer Key 2023 @hssc.gov.in</a></li>
+                <li><a href="#">MPESB BSc, MSc Nursing Answer Key 2025 (OUT) Download</a></li>
+                <li><a href="#">RRB NTPC Graduate Level Answer Key 2025 {OUT}</a></li>
+                <li><a href="#">RPSC RAS Answer Key 2025 Download Question Paper</a></li>
+                <li><a href="#">Haryana CET Group D Answer Key 2023 @hssc.gov.in</a></li>
+                <li><a href="#">MPESB BSc, MSc Nursing Answer Key 2025 (OUT) Download</a></li>
+                <li><a href="#">RRB NTPC Graduate Level Answer Key 2025 {OUT}</a></li>
+                <li><a href="#">RPSC RAS Answer Key 2025 Download Question Paper</a></li>
+                <li><a href="#">Haryana CET Group D Answer Key 2023 @hssc.gov.in</a></li>
+                <li><a href="#">MPESB BSc, MSc Nursing Answer Key 2025 (OUT) Download</a></li>
+                <li><a href="#">RRB NTPC Graduate Level Answer Key 2025 {OUT}</a></li>
+                <li><a href="#">RPSC RAS Answer Key 2025 Download Question Paper</a></li>
+                <li><a href="#">Haryana CET Group D Answer Key 2023 @hssc.gov.in</a></li>
+                <li><a href="#">MPESB BSc, MSc Nursing Answer Key 2025 (OUT) Download</a></li>
+                <li><a href="#">RRB NTPC Graduate Level Answer Key 2025 {OUT}</a></li>
+                <li><a href="#">RPSC RAS Answer Key 2025 Download Question Paper</a></li>
+                <li><a href="#">Haryana CET Group D Answer Key 2023 @hssc.gov.in</a></li>
+            </ul>
+            <button class="view-more">View More</button>
+        </div>
+    </div>
+    <br>
+    <br>
+    <!-- Info Section 1 -->
+    <div class="info-box">
+        <h3>Sarkari Results 10+2 Latest Job</h3>
+        <p>
+            Stay updated with the latest Sarkari jobs, test results, online and offline forms, admit cards, syllabi, admissions, answer keys, scholarships, notifications, and more. For real-time updates on government exams, Sarkari results, board results (including
+            Bihar Board 10th and 12th results), and the newest job openings, visit sarkariresult.com.im regularly. Never miss out on important notifications, exam dates, and career opportunities with Sarkari Result.
+        </p>
+    </div>
+
+    <!-- Info Section 2 -->
+    <div class="info-box">
+        <h3>Sarkari Results</h3>
+        <p>
+            Sarkari Results is a popular website in India that provides information on government job exams, Sarkari Result 2025, and related updates. It is a well-known platform used by many job seekers to find details about government job openings, admit cards,
+            exam dates, and results.
+        </p>
+    </div>
+
+
+    <!-- Sarkari Result Hindi -->
+    <div class="info-box">
+        <h3>Sarkari Result Hindi</h3>
+        <p>
+            Sarkari Result Hindi is a popular website and portal that provides Government Jobs in India (Sarkari Bharti), Exam Results, Admit Cards, Government Schemes, Syllabus, Answer Key and other important information in Hindi. It is especially useful for those
+            who want to get updates in Hindi and are looking for Government Jobs.
+        </p>
+    </div>
+
+    <!-- Sarkari Result UP -->
+    <div class="info-box">
+        <h3>Sarkari Result UP</h3>
+        <p>
+            Uttar Pradesh (Sarkari Result UP Board) is a state where lakhs of young individuals regularly appear for government exams to secure stable jobs. The UP Board plays a vital role in this process. Here, you can find Sarkari Result UP Board 2025, UP Board
+            Exam Results, UP Board 2025 updates, Sarkari Result for Class 10th, UP Board Result Dates, and Sarkari Result UP Board 2025 in Hindi. Stay tuned for continuous updates and latest information.
+        </p>
+    </div>
+
+    <!-- Sarkari Result Bihar -->
+    <div class="info-box">
+        <h3>Sarkari Result Bihar</h3>
+        <p>
+            You can find all the information related to Sarkari Test Results in Bihar here, including: OFSS Bihar, Bihar Board 10th Result, Sarkari Result Bihar Board 2025, Bihar Board Matric 2025, Bihar Police 2025, Bihar Board Class 10, Bihar SSC, Bihar JE, Bihar
+            Civil Court, Sarkari Result Bihar Board, Bihar Jobs, Bihar Result, Bihar 10+2 Latest Jobs, Bihar Sarkari Result, Bihar Government Exams, Bihar Govt Jobs, Admit Cards, Bihar Sarkari Result, 11th Admission, and more.
+        </p>
+    </div>
+
+    <div class="faq-box">
+        <h2>SarkariResult Official</h2>
+        <div class="content">
+            <p>
+                SarkariResult: Your go-to source for the latest updates on exam results, online forms, government job notifications, employment news, and Hindi-language exam information for 2025. Stay informed with timely announcements and important details.
+            </p>
+
+            <p><b>Please note that this website is not affiliated with any official government sites. The information provided is for general informational purposes only.</b></p>
+
+            <div class="question">Q 1. What is Sarkari Result 2025?</div>
+            <div class="answer">
+                Ans. Sarkari Result is a free job alert website, in which you can find the latest
+                <a href="#">government jobs</a> notification, <a href="#">Sarkari Result</a>, <a href="#">Admit Card</a>, Answer Key, Cut off Marks, Exam Date, <a href="#">Sarkari Yojana</a> and other updates.
+            </div>
+
+            <div class="question">Q 2. Why sarkariresult.com.im is better than others?</div>
+            <div class="answer">
+                Ans. <a href="#">sarkariresult.com.im</a> brings information of all government jobs and Sarkari Result before other job portals. It also provides <a href="#">Admissions</a> related information.
+            </div>
+
+            <div class="question">Q 3. How to Check <a href="#">Sarkari Result 2025</a> for Government Jobs?</div>
+            <div class="answer">
+                Ans. Kindly visit our Sarkari Results App official page, here you will get all the latest Government Jobs notification as well as Sarkari Result, Rojgar Samachar link of the particular job.
+            </div>
+
+            <div class="question">Q 4. Does the Sarkari Result Information update on a daily basis?</div>
+            <div class="answer">
+                Ans. Yes, Sarkari Result is updated information daily with all the new updates coming on government jobs and results.
+            </div>
+        </div>
+    </div>
+<br>
+
+      <div >
+             <p id="pa">Made with ❤️ by Krishna Saraswat</p>
+        </div>
+<br>
+<br>
+    <footer>
+        <div class="footer-left">
+            © Copyright 2025 <strong>SarkariResult.com.im</strong>
+        </div>
+        <div class="footer-right">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Disclaimer</a>
+            <a href="#">Terms and Conditions</a>
+            <a href="#">About Us</a>
+            <a href="#">Contact Us</a>
+        </div>
+    </footer>
+
+
+    <script>
+        function toggleSearch() {
+            const box = document.getElementById("searchBox");
+            box.classList.toggle("show");
+        }
+    </script>
+    <script>
+        // JavaScript to fade in header
+        window.addEventListener('load', function() {
+            document.getElementById('headerBanner').classList.add('show');
+        });
+    </script>
+    <script>
+        document.querySelectorAll('.box').forEach(function(box) {
+            const listItems = box.querySelectorAll('ul li');
+            const viewMoreBtn = box.querySelector('.view-more');
+
+            // Show only first 5 by default
+            listItems.forEach((li, index) => {
+                if (index >= 5) li.style.display = 'none';
+            });
+
+            viewMoreBtn.addEventListener('click', function() {
+                const hiddenItems = box.querySelectorAll('ul li[style*="display: none"]');
+                const isCollapsed = hiddenItems.length > 0;
+
+                listItems.forEach((li, index) => {
+                    if (index >= 5) li.style.display = isCollapsed ? 'list-item' : 'none';
+                });
+
+                viewMoreBtn.textContent = isCollapsed ? 'View Less' : 'View More';
+            });
+        });
+    </script>
+
+
+</body>
+
+</html>
